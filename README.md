@@ -10,15 +10,18 @@ included here as a git submodule (`engine\`). No emulator, no virtual machine, n
 
 ## Status
 
-**Work in progress.** Nothing can be built or played yet. The engine is being written; the game logic is
-translated from the original JAR to C at build time, on your computer.
+**Work in progress.** The build works: the classes of your JAR are translated to C and compiled with the
+engine into `build\towerbloxx.exe`, which starts and runs the game logic without a window. The engine's
+window, graphics, sound and record stores are still being written, so the game cannot be played yet.
 
 ## Requirements
 
 - Windows 10 or 11, 64-bit, and git.
 - The original JAR of version 1.5.22, English: `Tower-Bloxx_J2ME_EN_Digital-Chocolate-Inc-v1522.jar`. You
-  must supply your own copy; it is not included and it is not downloaded.
-- Free space for the portable build tools, downloaded only on request (once the engine has them).
+  must supply your own copy; it is not included and it is not downloaded. `build.bat` checks its SHA-256
+  (`7aebc77593a68e8bf58ce6e633c2e3bc4fae0d873eb909a64628bb293f920cf0`).
+- About 100 MB of free space for the portable build tools (GCC, SDL2), downloaded only on request.
+  Alternatively Visual Studio 2022 (or its Build Tools) with the C++ and CMake components: `build.bat msvc`.
 
 ## Building
 
@@ -29,11 +32,22 @@ rem copy your JAR here (or set GAME_DATA to its folder), then:
 build.bat
 ```
 
-`build.bat` hands over to the engine's build, which does not exist yet. If you cloned without `--recursive`:
-`git submodule update --init`.
+The first time, the engine's `tools\setup_tools.bat` lists what it is going to download (w64devkit with GCC,
+CMake and Ninja, and SDL2), with URLs, sizes and SHA-256, asks for confirmation and checks every hash before
+unpacking. Everything goes into `engine\tools\`; nothing is installed on the system.
 
-The classes of the game are translated to C from your JAR into `build\` and compiled with the engine: do not
-publish those generated files.
+`build.bat` then translates the classes of your JAR to C in `build\gen\` and compiles them with the engine.
+**Do not publish `build\` or `dist\`**: they contain files derived from the game. Output: `build\towerbloxx.exe`
+(with `SDL2.dll` and a copy of your JAR next to it). `make_dist.bat` collects what is needed to play in
+`dist\`. `build.bat clean` deletes `build\`; `build.bat debug` builds without optimization; after switching
+between `msvc` and the portable GCC run `build.bat clean` first.
+
+If you cloned without `--recursive`: `git submodule update --init`.
+
+## Running
+
+Start `build\towerbloxx.exe` (or `dist\towerbloxx.exe`). It reads the game's resources from the JAR next to it;
+`--jar FILE` selects another one and `--run-ms N` exits after N milliseconds (headless smoke test).
 
 ## License
 
