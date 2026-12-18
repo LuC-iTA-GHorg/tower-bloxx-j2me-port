@@ -34,6 +34,9 @@ if /i not "!HASH!"=="%JAR_SHA256%" (
 )
 set "GAME_NAME=towerbloxx"
 set "GAME_MIDLET=House"
+rem Version information of towerbloxx.exe (the name, vendor, version and icon of the game come from the JAR manifest)
+set "GAME_VERSION=0.1.0"
+set "GAME_COPYRIGHT=Port copyright 2026 its author, all rights reserved"
 
 :engine
 call "%~dp0engine\build.bat" %*
