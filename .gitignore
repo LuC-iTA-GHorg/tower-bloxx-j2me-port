@@ -17,12 +17,6 @@
 *.res
 *.ico
 
-# Portable tools downloaded by the engine's setup scripts
-/tools/_downloads/
-/tools/w64devkit/
-/tools/SDL2/
-/tools/soundfont/*.sf2
-
 # Game state and local settings
 *.ini
 !*.ini.example
