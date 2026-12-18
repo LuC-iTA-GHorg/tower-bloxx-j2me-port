@@ -33,8 +33,8 @@ build.bat
 ```
 
 The first time, the engine's `tools\setup_tools.bat` lists what it is going to download (w64devkit with GCC,
-CMake and Ninja, and SDL2), with URLs, sizes and SHA-256, asks for confirmation and checks every hash before
-unpacking. Everything goes into `engine\tools\`; nothing is installed on the system.
+CMake and Ninja, SDL2, the SoundFont and `tsf.h`), with URLs, sizes and SHA-256, asks for confirmation and checks every hash before
+unpacking. Everything goes into `engine\tools\` (`tsf.h` into `engine\port\third_party\`); nothing is installed on the system.
 
 `build.bat` then translates the classes of your JAR to C in `build\gen\` and compiles them with the engine.
 **Do not publish `build\` or `dist\`**: they contain files derived from the game. Output: `build\towerbloxx.exe`
