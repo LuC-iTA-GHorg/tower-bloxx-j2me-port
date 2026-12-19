@@ -10,7 +10,7 @@ How it works: at build time the game's classes, taken from **your** JAR, are tra
 remake, so the game plays like the phone version, in a resizable HD window.
 
 > **You need your own copy of the original game.** This repository contains **no game data, no original code,
-> no decompiled code and no original assets**. See [NOTICE.md](NOTICE.md).
+> no decompiled code and no original assets** (see [Notice and license](#notice-and-license)).
 
 ## Status
 
@@ -56,7 +56,15 @@ The original game hides a sandbox code for *Build City*. The code is part of the
 - **But**: nothing is saved (neither the city nor the tower records), and no Hall of Fame scores are recorded.
   Earlier saves stay as they were. The code lasts until the game exits; the next start is normal again.
 
-## License
+## Notice and license
+
+This is an **unofficial**, non-commercial fan project for game preservation and interoperability, **not affiliated
+with, endorsed by or sponsored by** Digital Chocolate, Inc., Sumea or any later owner of the game. *Tower Bloxx*,
+*Digital Chocolate*, *Sumea*, *Java*, *J2ME* and the related names are trademarks of their respective owners,
+mentioned only to identify the game this port is compatible with. To use this software you must own the original game.
+
+This repository holds only build scripts and this file; the engine (`engine\`, a separate repository) is written
+from scratch. The game's classes are translated to C on your computer at build time, from your own copy of the game.
 
 No license has been chosen yet for the code of this project: until then, all rights are reserved by its
 author. The game, its names and its data belong to their respective owners.
