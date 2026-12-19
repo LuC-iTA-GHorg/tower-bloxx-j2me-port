@@ -49,6 +49,25 @@ If you cloned without `--recursive`: `git submodule update --init`.
 Start `build\towerbloxx.exe` (or `dist\towerbloxx.exe`). It reads the game's resources from the JAR next to it;
 `--jar FILE` selects another one and `--run-ms N` exits after N milliseconds (headless smoke test).
 
+## Secret code: MANHATTAN
+
+The original game has a hidden sandbox code for *Build City*. It belongs to the game itself: the port only
+runs the original code and adds nothing to it.
+
+- **Where**: only on the *Build City* map (the 5×5 grid of lots). Anywhere else the keys are not checked.
+- **What to type**: the phone keys `6 2 6 4 2 8 8 2 6` in a row, or the letters `M A N H A T T A N` on the PC
+  keyboard (the letters act as the phone keypad, ABC=2 … WXYZ=9; on by default, `--letter-keys 0` turns it off).
+  Any other key starts the sequence over; there is no time limit between keys. The digits also move the cursor,
+  as they always do on the map.
+- **Confirmation**: the game has no dedicated message or sound. The unlock tip about the highest building
+  ("Congratulations! You can now afford the highest building!…") appears, unless this city had already shown it.
+- **What it does**: every building type can be chosen and placed, without the population needed to unlock it
+  and without the neighbour requirements. Losing all lives no longer ends a tower; press `#` while building to end it.
+- **What it stops**: progress is not saved (neither the city nor the tower records), and no Hall of Fame scores are
+  recorded. Saves made before typing the code stay as they were.
+- **How long**: until the game exits. There is no way to turn it off in the game; on the next start the game is
+  normal again.
+
 ## License
 
 No license has been chosen yet for the code of this project: until then, all rights are reserved by its
