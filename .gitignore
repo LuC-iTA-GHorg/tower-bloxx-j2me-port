@@ -1,38 +1,11 @@
-# Files of the original game (copyrighted): provided by the user, never committed
+# Your copy of the game: never committed
 *.jar
 *.jad
-*.class
-/res/
-/extracted/
-/r0
-/l[0-9]
-/m
-/45
-/icon.png
 
-# Generated: build\ contains the game logic translated from the user's JAR
+# Generated from your JAR at build time: never published
 /build/
 /dist/
-*.o
-*.res
-*.ico
 
-# Game state and local settings
-*.ini
-!*.ini.example
-*.rms
-settings/*
-!settings/*.example.txt
-
-# Temporary and system files
-*.tmp
-*.log
-*.bak
-*.orig
-*.swp
-__pycache__/
-.vscode/
-.idea/
-.DS_Store
+# System files
 Thumbs.db
 desktop.ini
