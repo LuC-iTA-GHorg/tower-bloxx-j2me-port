@@ -64,7 +64,7 @@ with, endorsed by or sponsored by** Digital Chocolate, Inc., Sumea or any later 
 mentioned only to identify the game this port is compatible with. To use this software you must own the original game.
 
 This repository holds only build scripts and this file; the engine (`engine\`, a separate repository) is written
-from scratch. The game's classes are translated to C on your computer at build time, from your own copy of the game.
+from scratch.
 
 No license has been chosen yet for the code of this project: until then, all rights are reserved by its
 author. The game, its names and its data belong to their respective owners.
