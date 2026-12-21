@@ -38,9 +38,31 @@ or `dist\`**: they contain files derived from the game.
 
 ## Playing
 
-Run `build\towerbloxx.exe`. The arrows move, Enter or Space drops a block, F1 and F2 (or Esc) are the phone's soft
-keys, and F11 toggles full screen. The mouse works too: a click drops a block and a right click goes back.
-All options: [`engine/docs/LCDUI.md`](engine/docs/LCDUI.md).
+Run `build\towerbloxx.exe`. Everything can be played with the mouse alone or with the keyboard alone.
+
+### Controls
+
+The game always asks a yes-or-no question: one key and one mouse button say **yes**, another key and button
+say **no**. Where you click does not matter.
+
+| Action | Mouse | Keyboard |
+|---|---|---|
+| **Yes**: confirm, choose the highlighted menu item, answer "Yes", drop the block | left click | Enter |
+| **No**: back, answer "No", pause the game | right click | Backspace (also Esc or F2) |
+| Move through menus | wheel up / down | arrows up / down |
+| Drop the block (the game only) | left click | Space (also Enter) |
+| Full screen on / off | — | F11 |
+
+- "Yes" presses the left soft key of the phone when the screen shows a label on the left (*Yes*, *Select*...), and
+  the centre key otherwise. So it answers the sound question at start-up, confirms in menus and drops the block
+  in the game.
+- In the main menu "No" is the game's own *Exit* command: it closes the game at once, with no question.
+- **Name entry** works like a phone: press `2` once for A, twice for B, three times for C, and so on (any of the
+  letter keys A, B, C also presses `2`). Backspace deletes the last letter (and goes back when the name is empty),
+  Enter confirms. Delete is the phone's clear key.
+- Phone keys, if you want them: the digits `0`–`9`, `*`, `#`, F1 (left soft key), F2 (right soft key); the letters
+  act as the phone keypad (ABC = 2, DEF = 3...).
+- Options (window size, `--mouse 0` to ignore the mouse, and more): [`engine/docs/LCDUI.md`](engine/docs/LCDUI.md).
 
 ### Secret code: MANHATTAN
 
