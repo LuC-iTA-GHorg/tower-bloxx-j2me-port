@@ -57,9 +57,7 @@ say **no**. Where you click does not matter.
   the centre key otherwise. So it answers the sound question at start-up, confirms in menus and drops the block
   in the game.
 - In the main menu "No" is the game's own *Exit* command: it closes the game at once, with no question.
-- **Name entry** works like a phone: press `2` once for A, twice for B, three times for C, and so on (any of the
-  letter keys A, B, C also presses `2`). Backspace deletes the last letter (and goes back when the name is empty),
-  Enter confirms. Delete is the phone's clear key.
+- The game never asks for a name: high scores are saved under its default name.
 - Phone keys, if you want them: the digits `0`–`9`, `*`, `#`, F1 (left soft key), F2 (right soft key); the letters
   act as the phone keypad (ABC = 2, DEF = 3...).
 - Options (window size, `--mouse 0` to ignore the mouse, and more): [`engine/docs/LCDUI.md`](engine/docs/LCDUI.md).
