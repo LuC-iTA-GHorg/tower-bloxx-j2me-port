@@ -1,6 +1,13 @@
 # Copies of the game that build.bat recognizes. Format: engine\docs\JAR-CHECK.md. Nothing of the game is in this file.
 # tested | <fingerprint of the game files, or SHA-256 of the JAR> | <game and version>
 tested | 4679d826ce3e32e29c9414e8595669350a45131cd934371855a81ac8ff99966f | Tower Bloxx, version 1.5.22
+tested | e5ab9258eef6be9cc68f6abba25067aa48e9bd48d620e0fbd16426f50bd2ebc1 | Tower Bloxx, version 1.2.4
+tested | 9501b66533ec574dfc23a448ebaf410dcb935b4a57abbf1dbea0dee6521f9e4a | Tower Bloxx, version 1.2.4 (adapted with JAM)
+tested | b5b16961a679e92fd42f2ceaa30518cb8f90cf843b9029904f1d189642fee69d | Tower Bloxx, version 1.2.4
+tested | b8f1c95e06a506808e1501e952795ad3f9f5652d746498131f950dd65031f7be | Tower Bloxx, version 1.2.6
+tested | b5640ba867b0c4a64a88de24c1e74e8ffd2bb659769fb3ffa7acb3ae293ff1e1 | Santa's Tower Bloxx, version 1.0.08
+tested | db683642fb6dcfb8ba16d7e2d600953b278a56075e488d955d5da5fa7b7a686f | Santa's Tower Bloxx, version 1.0.41
+tested | db7defbb77aa479cde97c70f8ef8d6fb89719d2cf9bd5c0e7a3f8bd873af734c | Santa's Tower Bloxx, version 1.0.41 (changed by third parties)
 
 # other | <game> | <class of its MIDlet> | <files it always has> | <address of its port>
 other | Pyramid Bloxx | DCTriangle | r1 p | https://github.com/LuC-iTA-GHorg/pyramid-bloxx-j2me-port

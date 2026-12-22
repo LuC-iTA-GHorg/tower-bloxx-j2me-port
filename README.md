@@ -40,20 +40,21 @@ vendor are the same share their saved games, as on a phone.
 
 ### Tested versions
 
-The version is written in the answer of `build.bat`. "Tried" means a short test: the game starts, and a game can be played.
+The version is written in the answer of `build.bat`. The copies marked **Compatible** had a short test: the game starts, and a
+game can be played.
 
-| Version | Copies tried | Answer of `build.bat` today |
+| Version | Different copies | Answer of `build.bat` |
 |---|---|---|
 | Tower Bloxx 1.5.22 (English, French, Italian, German, Spanish) | 1 | **Compatible** |
-| Tower Bloxx 1.2.6 | 1 | *Not tested* (not in the list yet) |
-| Tower Bloxx 1.2.4 | 3 different | *Not tested* (not in the list yet) |
-| Santa's Tower Bloxx 1.0.08 | 1 | *Not tested* (not in the list yet) |
-| Santa's Tower Bloxx 1.0.41 | 1 | *Not tested* (not in the list yet) |
+| Tower Bloxx 1.2.6 | 1 | **Compatible** |
+| Tower Bloxx 1.2.4, one of them changed by third parties | 3 | **Compatible** |
+| Santa's Tower Bloxx 1.0.08 | 1 | **Compatible** |
+| Santa's Tower Bloxx 1.0.41, one of them changed by third parties | 2 | **Compatible** |
+
+Two files with the same game inside count as one copy, whatever their names. A copy that is not in this table gets *Not tested*.
 
 These do not work, and `build.bat` refuses them: the edition called *3D Tower Bloxx*, and versions that draw their 3D
-with MascotCapsule (one of them is 1.1.5).
-
-Copies that are *not in the list yet* were tried too, but `build.bat` cannot recognize them for now: answer `y`.
+with MascotCapsule (one 1.1.5 and one *multiscreen* 1.0.41 of Santa's).
 
 ## Status
 
