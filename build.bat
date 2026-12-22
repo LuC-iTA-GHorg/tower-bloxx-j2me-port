@@ -1,43 +1,41 @@
 @echo off
 rem Builds Tower Bloxx for Windows with the J2ME engine (submodule engine\): build\towerbloxx.exe
-rem   build.bat [debug^|clean^|msvc]
-rem First time: git submodule update --init
-rem Needs YOUR copy of the game: Tower-Bloxx_J2ME_EN_Digital-Chocolate-Inc-v1522.jar (version 1.5.22, English) in
-rem this folder, or in the folder GAME_DATA. Its SHA-256 is checked. The engine translates the classes of the JAR to
-rem C in build\gen and compiles them; build\ is generated and must not be published. Details: engine\build.bat
-setlocal EnableDelayedExpansion
+rem Easiest: drag your own copy of the game (a .jar file, with any name) and drop it on this file. Or put it in this
+rem folder, or in the folder GAME_DATA, and start build.bat. It first says if that copy works with this port.
+rem   build.bat [JAR file] [debug^|clean^|msvc]
+rem The engine translates the classes of the JAR to C in build\gen and compiles them; build\ is generated and must not be
+rem published. Details: engine\build.bat, engine\docs\JAR-CHECK.md; list of the tested copies: versions.txt
+setlocal DisableDelayedExpansion
+set BUILD_ARGS=%*
+set "BUILD_DIR=%CD%"
 set "GAME_ROOT=%~dp0."
-if not exist "%~dp0engine\build.bat" (
-	echo engine\ is empty: run  git submodule update --init
-	exit /b 1
-)
-set "JAR_NAME=Tower-Bloxx_J2ME_EN_Digital-Chocolate-Inc-v1522.jar"
-set "JAR_SHA256=7aebc77593a68e8bf58ce6e633c2e3bc4fae0d873eb909a64628bb293f920cf0"
-for %%A in (%*) do if /i "%%~A"=="clean" goto :engine
-set "DATA=%GAME_DATA%"
-if "%DATA%"=="" set "DATA=%~dp0"
-if "%DATA:~-1%"=="\" set "DATA=%DATA:~0,-1%"
-set "GAME_JAR=%DATA%\%JAR_NAME%"
-if not exist "!GAME_JAR!" (
-	echo.
-	echo The game was not found: !GAME_JAR!
-	echo Copy your own %JAR_NAME% into this folder, or set GAME_DATA to the folder that contains it.
-	exit /b 1
-)
-set "HASH="
-for /f "skip=1 tokens=*" %%H in ('%SystemRoot%\System32\certutil.exe -hashfile "!GAME_JAR!" SHA256') do if not defined HASH set "HASH=%%H"
-set "HASH=!HASH: =!"
-if /i not "!HASH!"=="%JAR_SHA256%" (
-	echo.
-	echo !GAME_JAR! is not version 1.5.22 English of the game ^(SHA-256 !HASH!, expected %JAR_SHA256%^).
-	exit /b 1
-)
 set "GAME_NAME=towerbloxx"
+set "GAME_TITLE=Tower Bloxx"
 set "GAME_MIDLET=House"
+set "GAME_FILES=r0 l0"
+set "GAME_VERSIONS=%~dp0versions.txt"
 rem Version information of towerbloxx.exe (the name, vendor, version and icon of the game come from the JAR manifest)
 set "GAME_VERSION=0.1.0"
 set "GAME_COPYRIGHT=Port copyright 2026 its author, all rights reserved"
+set "RESULT=1"
+rem A relative path: "call" would change a "%" or "^" in the name of this folder
+cd /d "%~dp0"
+if not exist engine\build.bat goto :no_engine
+call engine\build.bat %*
+set "RESULT=%ERRORLEVEL%"
+goto :end
 
-:engine
-call "%~dp0engine\build.bat" %*
-exit /b %ERRORLEVEL%
+:no_engine
+echo The folder engine\ is empty: "Download ZIP" on GitHub leaves it out. Get the port again with
+echo   git clone --recursive https://github.com/LuC-iTA-GHorg/tower-bloxx-j2me-port.git
+echo or, in a folder made by git clone, run  git submodule update --init
+
+rem Started by a double click or a dropped file (cmd /c ""..."), the window would close before the answer can be read.
+rem "exit" without /b: with a "&" in the path of the dropped file, cmd would run the rest of the path as a command.
+:end
+setlocal EnableDelayedExpansion
+set "LINE=!cmdcmdline!"
+if "!LINE:/c ""=!"=="!LINE!" exit /b %RESULT%
+echo.
+pause
+exit %RESULT%

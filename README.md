@@ -12,29 +12,65 @@ remake, so the game plays like the phone version, in a resizable HD window.
 > **You need your own copy of the original game.** This repository contains **no game data, no original code,
 > no decompiled code and no original assets** (see [Notice and license](#notice-and-license)).
 
+## How to play
+
+You need 64-bit Windows 10 or 11, [git](https://git-scm.com/download/win), and your own copy of the game: a `.jar` file, with
+any name.
+
+1. Get the port: open a Command Prompt and type
+
+   ```bat
+   git clone --recursive https://github.com/LuC-iTA-GHorg/tower-bloxx-j2me-port.git
+   ```
+
+   (*Download ZIP* on this page is not enough: it leaves out the engine.)
+2. Open the new folder `tower-bloxx-j2me-port`, **drag your JAR and drop it on `build.bat`**.
+3. Read the answer. It comes in a moment, before anything is downloaded:
+
+   | Answer | Meaning | What to do |
+   |---|---|---|
+   | **Compatible** | this copy was tested with the port | nothing, the build goes on |
+   | **Not tested** | it is Tower Bloxx, but a copy not in the list | type `y` to try it (it may work, or only in part, or not at all), Enter to stop |
+   | **Not compatible** | another game, a version that cannot work, or a damaged file | read the reason and the advice below it |
+4. The first time, it lists the build tools it needs (about 100 MB) and asks before it downloads them. Type `y`.
+5. When it says `OK`, start `build\towerbloxx.exe`.
+
+To play another copy of the game, drop that one on `build.bat`: it takes the place of the first. Copies whose name and
+vendor are the same share their saved games, as on a phone.
+
+### Tested versions
+
+The version is written in the answer of `build.bat`. "Tried" means a short test: the game starts, and a game can be played.
+
+| Version | Copies tried | Answer of `build.bat` today |
+|---|---|---|
+| Tower Bloxx 1.5.22 (English, French, Italian, German, Spanish) | 1 | **Compatible** |
+| Tower Bloxx 1.2.6 | 1 | *Not tested* (not in the list yet) |
+| Tower Bloxx 1.2.4 | 3 different | *Not tested* (not in the list yet) |
+| Santa's Tower Bloxx 1.0.08 | 1 | *Not tested* (not in the list yet) |
+| Santa's Tower Bloxx 1.0.41 | 1 | *Not tested* (not in the list yet) |
+
+These do not work, and `build.bat` refuses them: the edition called *3D Tower Bloxx*, and versions that draw their 3D
+with MascotCapsule (one of them is 1.1.5).
+
+Copies that are *not in the list yet* were tried too, but `build.bat` cannot recognize them for now: answer `y`.
+
 ## Status
 
 **Playable, being polished.** Quick Game and Build City run from start to finish, with 3D, MIDI music, sounds
 and saves. Graphics are drawn at twice the phone resolution, and F11 switches to full screen. Still to do: the
 exact shape of the font, a full hands-on pass with the mouse, and a test of the Visual Studio build (`msvc`).
 
-## Building
+## Building: details
 
-You need Windows 10 or 11 (64-bit), git, and the English JAR of version 1.5.22
-(`Tower-Bloxx_J2ME_EN_Digital-Chocolate-Inc-v1522.jar`). `build.bat` checks its SHA-256
-(`7aebc77593a68e8bf58ce6e633c2e3bc4fae0d873eb909a64628bb293f920cf0`).
-
-```bat
-git clone --recursive https://github.com/LuC-iTA-GHorg/tower-bloxx-j2me-port.git
-cd tower-bloxx-j2me-port
-rem copy your JAR here (or set GAME_DATA to its folder), then:
-build.bat
-```
-
-The first time, `build.bat` offers to download the portable build tools into `engine\tools\` (GCC, SDL2, a
-SoundFont; about 100 MB). It lists every URL, size and SHA-256 first, and installs nothing on the system.
-Output: `build\towerbloxx.exe`. `make_dist.bat` gathers a playable folder in `dist\`. **Do not publish `build\`
-or `dist\`**: they contain files derived from the game.
+- Instead of dropping the JAR you can copy it into this folder, or set `GAME_DATA` to its folder, and start `build.bat`;
+  or type `build.bat "path of the JAR"`. If there are several games in the folder, it asks you to drop one.
+- The path of this folder cannot contain `&`, `%`, `^` or `;`. The path of the JAR can.
+- The tools go into `engine\tools\` (GCC, SDL2, a SoundFont). `build.bat` shows every URL, size and SHA-256 first, and
+  installs nothing on the system.
+- `make_dist.bat` gathers a playable folder in `dist\`. **Do not publish `build\` or `dist\`**: they contain files derived
+  from the game.
+- How a copy is recognized: [`engine/docs/JAR-CHECK.md`](engine/docs/JAR-CHECK.md); the list is [`versions.txt`](versions.txt).
 
 ## Playing
 
@@ -83,7 +119,7 @@ with, endorsed by or sponsored by** Digital Chocolate, Inc., Sumea or any later 
 *Digital Chocolate*, *Sumea*, *Java*, *J2ME* and the related names are trademarks of their respective owners,
 mentioned only to identify the game this port is compatible with. To use this software you must own the original game.
 
-This repository holds only build scripts and this file; the engine (`engine\`, a separate repository) is written
+This repository holds only build scripts, the list of tested versions and this file; the engine (`engine\`, a separate repository) is written
 from scratch.
 
 No license has been chosen yet for the code of this project: until then, all rights are reserved by its

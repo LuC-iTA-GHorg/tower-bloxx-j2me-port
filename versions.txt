@@ -1,0 +1,10 @@
+# Copies of the game that build.bat recognizes. Format: engine\docs\JAR-CHECK.md. Nothing of the game is in this file.
+# tested | <fingerprint of the game files, or SHA-256 of the JAR> | <game and version>
+tested | 4679d826ce3e32e29c9414e8595669350a45131cd934371855a81ac8ff99966f | Tower Bloxx, version 1.5.22
+
+# other | <game> | <class of its MIDlet> | <files it always has> | <address of its port>
+other | Pyramid Bloxx | DCTriangle | r1 p | https://github.com/LuC-iTA-GHorg/pyramid-bloxx-j2me-port
+
+# refuse-name | <MIDlet-Name, * and ? allowed> | <reason>      refuse-uses | <text in a class> | <reason>
+refuse-name | 3D Tower Bloxx* | this port does not support the edition called "3D Tower Bloxx".
+refuse-uses | com/mascotcapsule/ | this version draws its 3D with MascotCapsule, which this port does not have.
