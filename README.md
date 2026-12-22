@@ -60,7 +60,7 @@ with MascotCapsule (one 1.1.5 and one *multiscreen* 1.0.41 of Santa's).
 
 **Playable, being polished.** Quick Game and Build City run from start to finish, with 3D, MIDI music, sounds
 and saves. Graphics are drawn at twice the phone resolution, and F11 switches to full screen. Still to do: the
-exact shape of the font, a full hands-on pass with the mouse, and a test of the Visual Studio build (`msvc`).
+exact shape of the font and a full hands-on pass with the mouse.
 
 ## Building: details
 
