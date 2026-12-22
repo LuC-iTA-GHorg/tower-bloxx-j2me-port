@@ -62,7 +62,7 @@ with MascotCapsule (one 1.1.5 and one *multiscreen* 1.0.41 of Santa's).
 ## Status
 
 **Playable, being polished.** Quick Game and Build City run from start to finish, with 3D, MIDI music, sounds
-and saves. Graphics are drawn at twice the phone resolution, and F11 switches to full screen. Still to do: the
+and saves. Graphics are drawn at four times the phone resolution, and F11 switches to full screen. Still to do: the
 exact shape of the font and a full hands-on pass with the mouse.
 
 ## Building: details
@@ -72,13 +72,13 @@ exact shape of the font and a full hands-on pass with the mouse.
 - The path of this folder cannot contain `&`, `%`, `^` or `;`. The path of the JAR can.
 - The tools go into `engine\tools\` (GCC, SDL2, a SoundFont). `build.bat` shows every URL, size and SHA-256 first, and
   installs nothing on the system.
-- `make_dist.bat` gathers a playable folder in `dist\`. **Do not publish `build\` or `dist\`**: they contain files derived
+- `make_dist.bat` copies the four files needed to play, with a short note, into `dist\`. **Do not publish `build\` or `dist\`**: they contain files derived
   from the game.
 - How a copy is recognized: [`engine/docs/JAR-CHECK.md`](engine/docs/JAR-CHECK.md); the list is [`versions.txt`](versions.txt).
 
 ## Playing
 
-Run `build\towerbloxx.exe`. Everything can be played with the mouse alone or with the keyboard alone.
+Run `build\towerbloxx.exe`, or the same file where you moved it. Everything can be played with the mouse alone or with the keyboard alone.
 
 ### Controls
 
