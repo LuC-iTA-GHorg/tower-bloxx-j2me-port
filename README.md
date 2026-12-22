@@ -34,6 +34,9 @@ any name.
    | **Not compatible** | another game, a version that cannot work, or a damaged file | read the reason and the advice below it |
 4. The first time, it lists the build tools it needs (about 100 MB) and asks before it downloads them. Type `y`.
 5. When it says `OK`, start `build\towerbloxx.exe`.
+6. If you like, tidy up. To play you only need four files of `build\`, listed at the end of the build: `towerbloxx.exe`,
+   `towerbloxx.jar`, `SDL2.dll` and `GeneralUser-GS.sf2` (the music). Move them together to any folder and delete all the rest,
+   this port included. Your saved games are in another folder and stay. To build another copy you need the port again.
 
 To play another copy of the game, drop that one on `build.bat`: it takes the place of the first. Copies whose name and
 vendor are the same share their saved games, as on a phone.
